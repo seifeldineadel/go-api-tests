@@ -1,0 +1,28 @@
+name: go-api-tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: go.mod }
+      - uses: actions/setup-node@v4 # runs the QuickCart demo app under test
+        with: { node-version: 22 }
+      - name: Format and vet
+        run: |
+          test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+          go vet ./...
+      - name: Test (race detector, JUnit report)
+        run: |
+          go install gotest.tools/gotestsum@latest
+          gotestsum --junitfile junit.xml --format testname -- -race -count=1 ./...
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with: { name: junit, path: junit.xml }
