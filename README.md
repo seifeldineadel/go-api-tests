@@ -36,4 +36,4 @@ Requires Go 1.25 or later and Node.js (for the demo app).
 `gofmt` and `go vet` checks, then tests with the race detector through `gotestsum`. A JUnit report is uploaded so CI dashboards can show each test.
 
 ---
-Built by Seif Adel, QA Automation Engineer. See also: [Playwright framework](../playwright-ts-qa-framework), [k6 performance tests](../k6-performance-tests) and [Pact contract tests](../pact-contract-tests).
+Built by Seif Adel, QA Automation Engineer. See also: [Playwright framework](https://github.com/seifeldineadel/playwright-ts-qa-framework), [k6 performance tests](https://github.com/seifeldineadel/k6-performance-tests) and [Pact contract tests](https://github.com/seifeldineadel/pact-contract-tests).
